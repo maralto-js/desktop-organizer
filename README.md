@@ -1,6 +1,6 @@
 # Desktop Organizer (IA + Ollama)
 
-# Projeto criado com a base feita por ia (Claude e desenvolvimento restante de forma humana)
+[English](README.en.md) · [Português](README.md)
 
 Organizador de Área de Trabalho que usa o **Ollama** (local ou Cloud) para entender *o que cada arquivo é* e a que projeto pertence. A IA só **propõe**; o programa controla segurança, validação, movimentação e recuperação.
 
@@ -9,9 +9,17 @@ Organizador de Área de Trabalho que usa o **Ollama** (local ou Cloud) para ente
 - `--dry-run` simula sem tocar em nada.
 - Só biblioteca padrão do Python (3.9+). `pypdf` é opcional (leitura de texto de PDFs).
 
+A base foi criada com IA (Claude); o restante do desenvolvimento foi feito à mão.
+
+## Demonstração
+
+[![Janela do Desktop Organizer com plano de organização e dados fictícios](docs/demo/desktop-organizer-01.jpg)](docs/demo/desktop-organizer-demo.mp4)
+
+Vídeo de 13 s com a janela real do app analisando uma Área de Trabalho sintética: plano, confirmação e execução com dados fictícios. [Abrir o vídeo](docs/demo/desktop-organizer-demo.mp4) · [Case no portfólio com player](https://maraltostudios.pages.dev/pt/work/desktop-organizer/)
+
 ## Arquitetura
 
-Interface escolhida: **CLI**. Motivo: o fluxo crítico é "ver plano → confirmar → executar → desfazer", que uma CLI cobre com menos superfície de erro do que uma GUI, roda em qualquer sistema e é fácil de automatizar/testar. Uma GUI pode ser feita depois por cima dos mesmos módulos (nada na lógica depende do terminal).
+Interface escolhida: **CLI**. Motivo: o fluxo crítico é "ver plano → confirmar → executar → desfazer", que uma CLI cobre com menos superfície de erro do que uma GUI, roda em qualquer sistema e é fácil de automatizar/testar. A GUI fica por cima dos mesmos módulos (nada na lógica depende do terminal).
 
 ```
 scanner  ->  classifier (Ollama)  ->  planner  ->  [plano + confirmação]  ->  executor (journal)  ->  undo
@@ -111,7 +119,7 @@ A janela segue o mesmo fluxo do CLI, em quatro cartões:
    - Barra retrô de **cota da nuvem** (sessão e semana), atualizada sozinha a cada 60 s com chave de API.
 2. **Pasta a organizar**: escolher a pasta, analisar (com barra e botão Cancelar), reanalisar sem cache,
    modo "só simular" e abrir um plano salvo.
-3. **Confira o plano**: lista agrupada por pasta de destino com caixinhas ☑/☐ (clique na caixinha, duplo clique
+3. **Confira o plano**: lista agrupada por pasta de destino com caixinhas [x]/[ ] (clique na caixinha, duplo clique
    ou barra de espaço). Só o que estiver marcado é movido. Itens protegidos vêm desmarcados.
 4. **Executar**: pede confirmação, mostra o progresso e registra tudo no journal.
 
